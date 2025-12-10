@@ -1,0 +1,125 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Projects</title>
+
+    <style>
+        body{
+            background: #081b29;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: white;
+        }
+
+        header{
+            background: #081b29;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid cyan;
+        }
+
+        .logo{
+            color: cyan;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        nav a{
+            margin-left: 25px;
+            text-decoration: none;
+            color: white;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        nav a:hover{
+            color: cyan;
+        }
+
+        .projects-container{
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 20px;
+        }
+
+        h1{
+            text-align: center;
+            font-size: 42px;
+            color: cyan;
+            margin-bottom: 40px;
+        }
+
+        .project{
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 4px solid cyan;
+            transition: 0.3s;
+        }
+
+        .project:hover{
+            transform: translateX(8px);
+        }
+
+        .project h2{
+            margin-bottom: 10px;
+            color: cyan;
+        }
+
+        .project p{
+            color: #d7e3f4;
+            line-height: 1.6;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Sachin</a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html" style="color: cyan;">Projects</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<div class="projects-container">
+    <h1>My Projects</h1>
+
+    <div class="project">
+        <h2>1. NullBot</h2>
+        <p>
+            NullBot is an intelligent automation bot designed to simplify repetitive tasks,  
+            increase productivity, and provide smooth interaction using modern algorithms.
+        </p>
+    </div>
+
+    <div class="project">
+        <h2>2. Library Management System</h2>
+        <p>
+            A complete system to handle book records, user registrations, issuing history,  
+            and automated tracking with a simple user-friendly interface.
+        </p>
+    </div>
+
+    <div class="project">
+        <h2>3. CodeMorph.ai</h2>
+        <p>
+            An AI-powered code transformation tool that 
+            convert code snippets between different programming languages seamlessly.
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

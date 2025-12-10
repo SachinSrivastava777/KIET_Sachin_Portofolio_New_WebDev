@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me</title>
+
+    <style>
+        body {
+            background: #081b29;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #081b29;
+            padding: 20px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid cyan;
+        }
+
+        .logo {
+            color: cyan;
+            text-decoration: none;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: white;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: cyan;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 30px;
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: cyan;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 130px;
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: cyan;
+            border: none;
+            color: #081b29;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #00e1ff;
+        }
+
+        .error {
+            color: #ff6b6b;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="logo">Sachin</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" style="color: cyan;">Contact</a>
+    </nav>
+</header>
+<div class="container">
+    <h2>Contact Me</h2>
+
+    <form id="contactForm" onsubmit="return validation()">
+
+        <label>Name:</label>
+        <input type="text" id="name">
+
+        <label>Phone Number:</label>
+        <input type="text" id="phone">
+
+        <label>Email:</label>
+        <input type="text" id="email">
+
+        <label>Your Message:</label>
+        <textarea id="message"></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+</div>
+<script>
+function validation() {
+    let name = document.getElementById("name").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    // Name
+    if (name === "") {
+        alert("Please enter your name");
+        return false;
+    }
+
+    // Phone (only numbers + 10 digits)
+    let phonePattern = /^[0-9]{10}$/;
+    if (phone === "") {
+        alert("Please enter your phone number");
+        return false;
+    } else if (!phonePattern.test(phone)) {
+        alert("Phone number must be 10 digits only");
+        return false;
+    }
+
+    // Email full validation
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (email === "") {
+        alert("Please enter your email");
+        return false;
+    } else if (!emailPattern.test(email)) {
+        alert("Please enter a valid email address");
+        return false;
+    }
+
+    // Message
+    if (message === "") {
+        alert("Please enter your message");
+        return false;
+    }
+
+    alert("Message Sent Successfully!");
+    return true;
+}
+</script>
+
+</body>
+</html>
